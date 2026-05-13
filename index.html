@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>World Wars History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Hind Siliguri',sans-serif;
+background:#0f172a;
+color:#f8fafc;
+overflow-x:hidden;
+}
+
+/* ===== CINEMATIC BACKGROUND ===== */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(rgba(15,23,42,.88),rgba(15,23,42,.95)),
+url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+z-index:-5;
+}
+
+/* ===== GLOW ===== */
+
+.glow{
+position:fixed;
+border-radius:50%;
+filter:blur(90px);
+opacity:.25;
+z-index:-1;
+animation:float 7s ease-in-out infinite;
+}
+
+.g1{
+width:320px;
+height:320px;
+background:#06b6d4;
+top:-100px;
+left:-90px;
+}
+
+.g2{
+width:280px;
+height:280px;
+background:#f59e0b;
+bottom:-80px;
+right:-70px;
+animation-delay:2s;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-25px);
+}
+}
+
+/* ===== NAV ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(15,23,42,.65);
+backdrop-filter:blur(12px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-family:'Cinzel',serif;
+font-size:30px;
+font-weight:700;
+color:#38bdf8;
+}
+
+nav ul{
+display:flex;
+gap:24px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#e2e8f0;
+font-size:17px;
+transition:.4s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:130px 8% 90px;
+}
+
+.hero-wrap{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.hero-text h1{
+font-size:78px;
+line-height:1.1;
+font-family:'Cinzel',serif;
+margin-bottom:25px;
+color:#38bdf8;
+}
+
+.hero-text p{
+font-size:22px;
+line-height:2;
+color:#cbd5e1;
+margin-bottom:35px;
+}
+
+.hero-btn{
+display:inline-block;
+padding:16px 38px;
+background:linear-gradient(45deg,#06b6d4,#0ea5e9);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-size:18px;
+font-weight:700;
+transition:.5s;
+box-shadow:0 10px 30px rgba(14,165,233,.3);
+}
+
+.hero-btn:hover{
+transform:translateY(-5px);
+}
+
+.hero-image{
+position:relative;
+}
+
+.hero-image img{
+width:100%;
+border-radius:30px;
+border:8px solid rgba(255,255,255,.08);
+box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+
+.badge{
+position:absolute;
+bottom:-20px;
+left:-20px;
+background:#0ea5e9;
+padding:20px 28px;
+border-radius:20px;
+font-size:20px;
+font-weight:700;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+/* ===== SECTION ===== */
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+font-size:58px;
+text-align:center;
+margin-bottom:70px;
+font-family:'Cinzel',serif;
+color:#38bdf8;
+}
+
+.section-title::after{
+content:"";
+width:120px;
+height:4px;
+background:#38bdf8;
+display:block;
+margin:20px auto;
+border-radius:20px;
+}
+
+/* ===== GRID ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+gap:35px;
+}
+
+/* ===== CARDS ===== */
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(14px);
+padding:35px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:linear-gradient(90deg,#38bdf8,#f59e0b);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:32px;
+margin-bottom:20px;
+color:#fbbf24;
+}
+
+.card p{
+font-size:19px;
+line-height:2;
+color:#e2e8f0;
+}
+
+.card ul{
+padding-left:20px;
+margin-top:20px;
+}
+
+.card li{
+font-size:18px;
+margin-bottom:14px;
+line-height:1.8;
+}
+
+/* ===== IMAGE ===== */
+
+.image-box{
+margin-top:25px;
+overflow:hidden;
+border-radius:22px;
+}
+
+.image-box img{
+width:100%;
+transition:1s;
+}
+
+.image-box:hover img{
+transform:scale(1.08);
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+position:relative;
+max-width:1100px;
+margin:auto;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+width:5px;
+height:100%;
+background:#38bdf8;
+transform:translateX(-50%);
+}
+
+.t-item{
+position:relative;
+width:50%;
+padding:30px;
+}
+
+.t-item:nth-child(odd){
+left:0;
+}
+
+.t-item:nth-child(even){
+left:50%;
+}
+
+.t-content{
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:25px;
+border-top:5px solid #38bdf8;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.t-content h4{
+font-size:30px;
+margin-bottom:15px;
+color:#fbbf24;
+}
+
+.t-content p{
+font-size:19px;
+line-height:1.9;
+color:#e2e8f0;
+}
+
+/* ===== TABLE ===== */
+
+.table-wrap{
+overflow:auto;
+margin-top:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:rgba(255,255,255,.05);
+border-radius:20px;
+overflow:hidden;
+}
+
+th,td{
+padding:20px;
+border:1px solid rgba(255,255,255,.08);
+text-align:left;
+font-size:18px;
+}
+
+th{
+background:#0ea5e9;
+color:white;
+}
+
+/* ===== QUOTE ===== */
+
+.quote{
+margin-top:35px;
+padding:35px;
+background:rgba(255,255,255,.06);
+border-left:6px solid #fbbf24;
+border-radius:20px;
+font-size:24px;
+line-height:1.9;
+font-style:italic;
+color:#f8fafc;
+}
+
+/* ===== FINAL ===== */
+
+.final{
+padding:120px 8%;
+text-align:center;
+background:
+linear-gradient(rgba(15,23,42,.85),rgba(15,23,42,.94)),
+url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.final h2{
+font-size:70px;
+margin-bottom:30px;
+font-family:'Cinzel',serif;
+color:#38bdf8;
+}
+
+.final p{
+font-size:26px;
+line-height:2;
+max-width:1100px;
+margin:auto;
+color:#e2e8f0;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+padding:60px;
+text-align:center;
+background:#020617;
+}
+
+footer h3{
+font-size:38px;
+margin-bottom:20px;
+color:#38bdf8;
+font-family:'Cinzel',serif;
+}
+
+footer p{
+font-size:20px;
+color:#94a3b8;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:992px){
+
+.hero-wrap{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:52px;
+}
+
+.timeline::before{
+left:20px;
+}
+
+.t-item{
+width:100%;
+left:0 !important;
+padding-left:60px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">WORLD WARS</div>
+
+<ul>
+<li><a href="#ww1">প্রথম বিশ্বযুদ্ধ</a></li>
+<li><a href="#britain">ইংল্যান্ড</a></li>
+<li><a href="#ww2">দ্বিতীয় বিশ্বযুদ্ধ</a></li>
+<li><a href="#churchill">চার্চিল</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-wrap">
+
+<div class="hero-text">
+
+<h1>প্রথম ও দ্বিতীয় বিশ্বযুদ্ধ</h1>
+
+<p>
+জাতীয়তাবাদ, সাম্রাজ্যবাদ, সামরিক প্রতিযোগিতা,
+তুষ্টিনীতি, চার্চিলের নেতৃত্ব এবং বিশ্ব রাজনীতির নাটকীয় পরিবর্তনের বিস্তারিত ইতিহাস।
+</p>
+
+<a href="#ww1" class="hero-btn">Explore History</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1600&auto=format&fit=crop">
+
+<div class="badge">
+⚔ Global Conflict
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WW1 -->
+
+<section id="ww1">
+
+<h2 class="section-title">🌍 প্রথম বিশ্বযুদ্ধ</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🔥 জাতীয়তাবাদ</h3>
+
+<p>
+সার্বিয়া "বৃহত্তর সার্বিয়া" গঠনের স্বপ্ন দেখছিল।
+বলকান অঞ্চলে স্লাভ জাতীয়তাবাদ অস্ট্রো-হাঙ্গেরির জন্য হুমকি হয়ে ওঠে।
+</p>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🏴 সাম্রাজ্যবাদ</h3>
+
+<p>
+ব্রিটেন, ফ্রান্স ও জার্মানি উপনিবেশ দখলের প্রতিযোগিতায় লিপ্ত ছিল।
+</p>
+
+<ul>
+<li>আফ্রিকা দখল</li>
+<li>এশিয়ায় প্রতিযোগিতা</li>
+<li>শিল্প বিপ্লবের প্রভাব</li>
+<li>বিশ্ব আধিপত্যের লড়াই</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>⚔ সামরিক প্রতিযোগিতা</h3>
+
+<p>
+জার্মানি ও ব্রিটেনের মধ্যে নৌশক্তির প্রতিযোগিতা বিশ্বকে যুদ্ধের দিকে ঠেলে দেয়।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🤝 জোটব্যবস্থা</h3>
+
+<p>
+ট্রিপল অ্যালায়েন্স বনাম ট্রিপল এন্টেন্ত ইউরোপকে দুই ভাগে ভাগ করে।
+</p>
+
+<div class="quote">
+
+“একটি আঞ্চলিক সংঘর্ষ
+ডমিনো প্রভাবে বিশ্বযুদ্ধে রূপ নেয়।”
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section>
+
+<h2 class="section-title">📅 যুদ্ধের বিস্তার</h2>
+
+<div class="timeline">
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>২৮ জুলাই ১৯১৪</h4>
+
+<p>
+অস্ট্রিয়া সার্বিয়ার বিরুদ্ধে যুদ্ধ ঘোষণা করে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>১ আগস্ট</h4>
+
+<p>
+জার্মানি রাশিয়ার বিরুদ্ধে যুদ্ধ ঘোষণা করে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>৩ আগস্ট</h4>
+
+<p>
+জার্মানি ফ্রান্স আক্রমণ করে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>৪ আগস্ট</h4>
+
+<p>
+ব্রিটেন জার্মানির বিরুদ্ধে যুদ্ধে যোগ দেয়।
+</p>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- GERMANY -->
+
+<section>
+
+<h2 class="section-title">🇩🇪 জার্মানির দায়িত্ব</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>📜 ব্লাঙ্ক চেক</h3>
+
+<p>
+জার্মানি অস্ট্রিয়াকে নিঃশর্ত সমর্থন দেয় — যা যুদ্ধকে উৎসাহিত করে।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🗺 শ্লিফেন পরিকল্পনা</h3>
+
+<p>
+বেলজিয়াম হয়ে ফ্রান্স আক্রমণের পরিকল্পনা ইউরোপজুড়ে যুদ্ধ ছড়িয়ে দেয়।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌐 Weltpolitik</h3>
+
+<p>
+কাইজার উইলহেলমের বিশ্বনীতি জার্মানিকে আগ্রাসী পররাষ্ট্রনীতির দিকে ঠেলে দেয়।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⚖ Revisionist মত</h3>
+
+<p>
+পরবর্তীকালের ইতিহাসবিদরা মনে করেন —
+অস্ট্রিয়া, রাশিয়া ও ফ্রান্সও দায় বহন করে।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BRITAIN -->
+
+<section id="britain">
+
+<h2 class="section-title">🇬🇧 ইংল্যান্ড কেন যুদ্ধে যোগ দেয়?</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🛡 বেলজিয়ামের নিরপেক্ষতা</h3>
+
+<p>
+১৮৩৯ সালের লন্ডন চুক্তি অনুযায়ী ব্রিটেন বেলজিয়ামের নিরাপত্তার গ্যারান্টার ছিল।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⚓ Balance of Power</h3>
+
+<p>
+জার্মানি ইউরোপে আধিপত্য বিস্তার করলে ব্রিটেনের নিরাপত্তা হুমকিতে পড়ত।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🚢 নৌশক্তি</h3>
+
+<p>
+জার্মান নৌবাহিনীর উত্থান ব্রিটিশ সমুদ্র আধিপত্যকে চ্যালেঞ্জ করছিল।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📰 জনমত</h3>
+
+<p>
+বেলজিয়ামে আক্রমণের পর ব্রিটিশ জনগণ ক্ষুব্ধ হয়ে ওঠে।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WW2 -->
+
+<section id="ww2">
+
+<h2 class="section-title">🌍 দ্বিতীয় বিশ্বযুদ্ধ</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🤝 তুষ্টিনীতি</h3>
+
+<p>
+চেম্বারলেইন হিটলারকে শান্ত রাখতে ছাড় দিতে থাকেন।
+</p>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>📜 মিউনিখ চুক্তি</h3>
+
+<p>
+১৯৩৮ সালে সুদেতেনল্যান্ড জার্মানিকে দিয়ে দেওয়া হয়।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>❌ তুষ্টিনীতির ব্যর্থতা</h3>
+
+<p>
+১৯৩৯ সালে পোল্যান্ড আক্রমণের মাধ্যমে প্রমাণিত হয় —
+হিটলারকে থামানো যায়নি।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⚔ যুদ্ধ ঘোষণা</h3>
+
+<p>
+৩ সেপ্টেম্বর ১৯৩৯ ব্রিটেন জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা করে।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CHURCHILL -->
+
+<section id="churchill">
+
+<h2 class="section-title">🧠 চার্চিলের পররাষ্ট্রনীতি</h2>
+
+<div class="timeline">
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>💪 No Surrender</h4>
+
+<p>
+চার্চিল ঘোষণা দেন —
+“আমরা কখনও আত্মসমর্পণ করব না।”
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🇺🇸 Lend-Lease</h4>
+
+<p>
+আমেরিকা ব্রিটেনকে অস্ত্র ও খাদ্য সহায়তা দিতে শুরু করে।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🇷🇺 সোভিয়েত জোট</h4>
+
+<p>
+হিটলারের বিরুদ্ধে ব্রিটেন, আমেরিকা ও সোভিয়েত জোট গঠিত হয়।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🌍 Big Three Conferences</h4>
+
+<p>
+তেহরান, ইয়ালতা ও পটসডাম সম্মেলনে যুদ্ধোত্তর বিশ্ব গঠনের পরিকল্পনা হয়।
+</p>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- TABLE -->
+
+<section>
+
+<h2 class="section-title">📊 গুরুত্বপূর্ণ সম্মেলন</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<tr>
+<th>সম্মেলন</th>
+<th>তারিখ</th>
+<th>গুরুত্ব</th>
+</tr>
+
+<tr>
+<td>তেহরান</td>
+<td>১৯৪৩</td>
+<td>ডি-ডে অপারেশনের সিদ্ধান্ত</td>
+</tr>
+
+<tr>
+<td>ইয়ালতা</td>
+<td>ফেব্রুয়ারি ১৯৪৫</td>
+<td>যুদ্ধোত্তর ইউরোপ বিভাজন</td>
+</tr>
+
+<tr>
+<td>পটসডাম</td>
+<td>জুলাই ১৯৪৫</td>
+<td>জাপানের আত্মসমর্পণের দাবি</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>⚔ THE WORLD CHANGED FOREVER</h2>
+
+<p>
+দুটি বিশ্বযুদ্ধ শুধু লাখো মানুষের প্রাণই কেড়ে নেয়নি —
+এগুলো পুরো বিশ্বের রাজনৈতিক মানচিত্র, অর্থনীতি এবং আন্তর্জাতিক সম্পর্ককে বদলে দিয়েছে।
+<br><br>
+প্রথম বিশ্বযুদ্ধ সাম্রাজ্যের পতনের সূচনা করে,
+আর দ্বিতীয় বিশ্বযুদ্ধ নতুন বিশ্বব্যবস্থা, জাতিসংঘ ও স্নায়ুযুদ্ধের পথ তৈরি করে।
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>WORLD WAR HISTORY</h3>
+
+<p>
+Modern Cinematic UI • Glassmorphism • Historical Timeline • Premium Design
+</p>
+
+</footer>
+
+</body>
+</html>
